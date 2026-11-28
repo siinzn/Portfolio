@@ -23,6 +23,25 @@ interface AntigravityProps {
   fieldStrength?: number;
 }
 
+type Particle = {
+  t: number;
+  factor: number;
+  speed: number;
+  xFactor: number;
+  yFactor: number;
+  zFactor: number;
+  mx: number;
+  my: number;
+  mz: number;
+  cx: number;
+  cy: number;
+  cz: number;
+  vx: number;
+  vy: number;
+  vz: number;
+  randomRadiusOffset: number;
+};
+
 const AntigravityInner: React.FC<AntigravityProps> = ({
   count = 300,
   magnetRadius = 10,
@@ -59,8 +78,12 @@ const AntigravityInner: React.FC<AntigravityProps> = ({
     return () => window.removeEventListener("pointermove", handlePointerMove);
   }, []);
 
-  const particles = useMemo(() => {
-    const temp = [];
+  // Random particle layout. Generated in an effect (not during render) so the
+  // component stays pure; useFrame reads it from the ref each frame.
+  const particles = useRef<Particle[]>([]);
+
+  useEffect(() => {
+    const temp: Particle[] = [];
     const width = viewport.width || 100;
     const height = viewport.height || 100;
 
@@ -97,7 +120,7 @@ const AntigravityInner: React.FC<AntigravityProps> = ({
         randomRadiusOffset,
       });
     }
-    return temp;
+    particles.current = temp;
   }, [count, viewport.width, viewport.height]);
 
   useFrame((state) => {
@@ -125,10 +148,11 @@ const AntigravityInner: React.FC<AntigravityProps> = ({
 
     const globalRotation = state.clock.getElapsedTime() * rotationSpeed;
 
-    particles.forEach((particle, i) => {
-      let { t, speed, mx, my, mz, cz, randomRadiusOffset } = particle;
+    particles.current.forEach((particle, i) => {
+      const { speed, mx, my, mz, cz, randomRadiusOffset } = particle;
 
-      t = particle.t += speed / 2;
+      particle.t += speed / 2;
+      const t = particle.t;
 
       const projectionFactor = 1 - cz / 50;
       const projectedTargetX = targetX * projectionFactor;
@@ -143,7 +167,7 @@ const AntigravityInner: React.FC<AntigravityProps> = ({
         1 -
         normalizedDistance * normalizedDistance * (3 - 2 * normalizedDistance);
 
-      let targetPos = { x: mx, y: my, z: mz * depthFactor };
+      const targetPos ={ x: mx, y: my, z: mz * depthFactor };
 
       if (influence > 0) {
         const angle = Math.atan2(dy, dx) + globalRotation;

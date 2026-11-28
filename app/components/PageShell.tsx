@@ -1,0 +1,42 @@
+import Antigravity from "./Antigravity";
+import About from "./About";
+
+/**
+ * One-screen layout shared by every page: particle background, About on the
+ * left, and a panel on the right. On large screens the page itself never
+ * scrolls — only the panel's content area does.
+ */
+export default function PageShell({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 opacity-45"
+      >
+        <Antigravity
+          count={85}
+          magnetRadius={25}
+          ringRadius={13}
+          waveSpeed={0.4}
+          waveAmplitude={1}
+          particleSize={0.5}
+          lerpSpeed={0.07}
+          color="#607864"
+          autoAnimate
+          particleVariance={1}
+          rotationSpeed={0.1}
+          depthFactor={1}
+          pulseSpeed={5}
+          particleShape="tetrahedron"
+          fieldStrength={10}
+        />
+      </div>
+      <main className="relative z-10 mx-auto flex min-h-svh w-full max-w-[1400px] items-center px-5 py-8 sm:px-8 lg:h-svh lg:px-12">
+        <div className="grid w-full gap-8 lg:h-full lg:grid-cols-[minmax(280px,0.72fr)_minmax(620px,1.55fr)] lg:grid-rows-[minmax(0,1fr)] lg:gap-16">
+          <About />
+          {children}
+        </div>
+      </main>
+    </>
+  );
+}

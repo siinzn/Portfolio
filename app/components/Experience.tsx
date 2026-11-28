@@ -12,10 +12,10 @@ export default function Experience() {
               </h3>
               <p className="mt-2 text-sm text-[#91aa91]">
                 {item.company}{" "}
-                <span className="text-stone-600">({item.type})</span>
+                <span className="text-stone-400">({item.type})</span>
               </p>
             </div>
-            <span className="shrink-0 pt-1 text-right font-mono text-xs text-stone-500">
+            <span className="shrink-0 pt-1 text-right font-mono text-xs text-stone-400">
               {item.startDate} - {item.endDate}
             </span>
           </div>
