@@ -67,7 +67,7 @@ const About = () => {
         </div>
 
         <div className="mt-14 border-t border-stone-800 pt-5">
-          <h2 className="mb-4 text-[11px] font-semibold uppercase tracking-[0.28em] text-stone-500">
+          <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-stone-400">
             About
           </h2>
           <div className="max-w-md space-y-3 text-sm leading-6 text-stone-400">

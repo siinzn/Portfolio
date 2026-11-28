@@ -1,39 +1,21 @@
-import { getSortBlogs } from "@/lib/blog";
-import Link from "next/link";
+import type { Metadata } from "next";
+import PageShell from "../components/PageShell";
+import Panel, { PanelTitle } from "../components/Panel";
+import BlogPanel from "./BlogPanel";
+import { getBlogsWithContent } from "@/lib/blog";
 
-const Blogpage = () => {
-  const blogs = getSortBlogs();
-
-  return (
-    <section className="mx-auto max-w-4xl px-6 py-16 flex flex-col gap-10">
-      <header>
-        <h1 className="mt-1 text-2xl font-semibold text-white">
-          Personal blogs
-        </h1>
-      </header>
-
-      <ul className="flex flex-col divide-y divide-neutral-800">
-        {blogs.map((blog) => (
-          <li key={blog.id}>
-            <Link
-              href={`/blog/${blog.id}`}
-              className="group flex items-start justify-between gap-8 py-5 transition-opacity hover:opacity-70"
-            >
-              <div className="flex flex-col gap-1">
-                <h2 className="text-lg font-medium text-white">{blog.title}</h2>
-                <p className="text-md text-neutral-400 leading-relaxed">
-                  {blog.description}
-                </p>
-              </div>
-              <span className="shrink-0 text-xs text-neutral-400 pt-0.5">
-                {blog.date}
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
+export const metadata: Metadata = {
+  title: "Blogs | Muhammad Sinan",
 };
 
-export default Blogpage;
+export default async function BlogPage() {
+  const blogs = await getBlogsWithContent();
+
+  return (
+    <PageShell>
+      <Panel header={<PanelTitle title="Personal blogs" />}>
+        <BlogPanel blogs={blogs} />
+      </Panel>
+    </PageShell>
+  );
+}

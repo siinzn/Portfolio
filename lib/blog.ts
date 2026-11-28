@@ -41,6 +41,15 @@ export const getSortBlogs = (): blogType[] => {
   });
 };
 
+/** Sorted blog list with each post's rendered HTML, for the in-place reader. */
+export const getBlogsWithContent = async () =>
+  Promise.all(
+    getSortBlogs().map(async (blog) => ({
+      ...blog,
+      contentHTML: (await getBlogData(blog.id)).contentHTML,
+    })),
+  );
+
 export const getBlogData = async (id: string) => {
   const fullPath = path.join(blogDir, `${id}.md`);
   const fileContents = fs.readFileSync(fullPath, "utf-8");
